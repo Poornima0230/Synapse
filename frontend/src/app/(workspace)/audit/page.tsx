@@ -1,0 +1,4 @@
+'use client';import {useEffect,useState} from 'react';import {api} from '@/lib/api';
+export default function Audit(){const [rows,setRows]=useState<any[]>([]),[error,setError]=useState('');useEffect(()=>{api('/audit').then(setRows).catch(e=>setError(e.message))},[]);
+ return <><div className="mb-7"><p className="text-xs uppercase tracking-widest text-teal font-bold">Accountability</p><h1 className="text-3xl font-bold mt-2">Audit trail</h1><p className="muted mt-2">Recorded actions for registration, reports, match decisions and reunification.</p></div>{error&&<p className="text-red-600">{error}</p>}<div className="panel tablewrap"><table className="table"><thead><tr><th>Time</th><th>Actor</th><th>Action</th><th>Record</th><th>Details</th></tr></thead><tbody>{rows.map(r=><tr key={r.id}><td>{new Date(r.created_at).toLocaleString()}</td><td>{r.actor_id}</td><td>{r.action}</td><td>{r.entity_type} #{r.entity_id}</td><td>{r.details}</td></tr>)}</tbody></table></div></>
+}
